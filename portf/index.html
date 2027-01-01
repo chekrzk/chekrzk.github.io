@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Портфолио · Владислав Часовских</title>
+<meta name="description" content="Проекты, научная работа и награды Владислава Часовских.">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<script src="/assets/theme.js"></script>
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body><button type="button" class="theme" aria-label="Включить светлую тему" title="Включить светлую тему"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg><svg class="moon" hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 15.5A9 9 0 0 1 8.5 4 9 9 0 1 0 20 15.5z"/></svg></button><main class="shell inner-main">
+<nav class="breadcrumb" aria-label="Навигация"><a href="/">← Главная</a> <span class="note"> / Портфолио</span></nav>
+<header class="inner-header">
+<img class="portrait" src="/assets/portrait.webp" alt="Владислав Часовских" width="78" height="78">
+<div><h1>Владислав Часовских</h1><p>Software Engineer · Уфа</p></div>
+</header>
+<h2 class="content-title">Портфолио</h2>
+<p class="lead">Серверная разработка, научное программирование и командные проекты.</p>
+<nav class="section-nav" aria-label="Разделы портфолио">
+<a href="#research">Исследования</a><a href="#projects">Проекты</a><a href="#publications">Публикации</a><a href="#awards">Награды</a><a href="/ru/cv">C.V.</a>
+</nav>
+<section id="research" class="section">
+<h2>Исследовательская деятельность</h2>
+<article class="project">
+<h3>Hydroiso · Численное моделирование гидроизомеризации</h3>
+<p class="meta">2026 — настоящее время · УГНТУ</p>
+<p>Программный комплекс для моделирования реакций и внутренней диффузии в пористой грануле катализатора. Вычислительное ядро на Fortran использует метод конечных объёмов и решатель CVODE/BDF. При 100 контрольных объёмах 15-компонентная модель содержит 1500 концентрационных переменных.</p>
+<p>Управляющий слой на Go объединяет веб-интерфейс, REST API и CLI. Реализованы параллельный запуск расчётов, отмена через context, история экспериментов и визуальное сравнение двух реакционно-диффузионных моделей. Текущая исследовательская задача — оптимизация передачи и записи результатов расчётов; параллельные вычисления с OpenMP рассматриваются как дальнейшее направление.</p>
+<p class="stack"><strong>Стек:</strong> Go, net/http, Templ, HTMX, Fortran, CVODE, Zerolog, YAML, CMake.</p>
+<div class="project-links"><a href="https://github.com/chekrzk/Hydroisomerization/tree/dev-gocli">Исходный код ↗</a></div>
+</article>
+</section>
+<section id="projects" class="section">
+<h2>Проекты</h2>
+<article class="project" id="home-manager">
+<h3>Home Manager · Система взаимодействия жителей и управляющих компаний</h3>
+<p class="meta">2026 · Практика в АО «Уфанет»</p>
+<p>Веб-приложение объединяет жильцов многоквартирных домов, управляющие организации и обслуживающий персонал. Житель оформляет заявку, отслеживает её выполнение и получает уведомления. Управляющий распределяет задачи, сотрудник работает с назначенными заявками; предусмотрены новости жилого комплекса.</p>
+<p>В серверной части реализованы пять gRPC-микросервисов с единым REST API Gateway на Fiber, отдельные базы PostgreSQL, события уведомлений через Redis Streams, JWT-аутентификация и разграничение прав доступа по ролям. Бизнес-логика и HTTP-обработчики покрывались модульными тестами.</p>
+<p class="stack"><strong>Стек:</strong> Go, Fiber, gRPC, PostgreSQL, Redis Streams, GORM, JWT, Docker Compose, Makefile.</p>
+<div class="project-links"><a href="https://github.com/chekrzk/ufanet-home-manager">Исходный код ↗</a></div>
+<figure class="figure"><a href="/assets/home-manager-architecture.webp"><img src="/assets/home-manager-architecture.webp" alt="Архитектура системы Home Manager" loading="lazy"></a><figcaption>Архитектурная схема приложения.</figcaption></figure>
+</article>
+<article class="project" id="tutu">
+<h3>«Открывай» · Сервис поиска путешествий и новых впечатлений</h3>
+<p class="meta">2026 · ИИ-хакатон Туту, команда Lirili Larila</p>
+<p>Интерактивный 3D-глобус помогает пользователям находить направления, мероприятия и места для поездок, получать персональные рекомендации и переходить к поиску транспортных предложений через Tutu MCP.</p>
+<p>В команде Владислав занимался backend-разработкой на Go: реализовал фоновый воркер для поиска событий по тематическим тегам через DeepSeek, обновление кеша в PostgreSQL, рекомендации на основе интересов и интеграцию транспортных предложений. Для внешних API предусмотрены обработка ошибок, тайм-ауты и повторные запросы при временных сбоях.</p>
+<p class="stack"><strong>Стек:</strong> Go, Fiber, PostgreSQL, Redis, DeepSeek API, Tutu MCP, Docker Compose. Интерфейс команды: React, TypeScript.</p>
+<div class="project-links"><a href="/portf/Tutu.pdf">Приз зрительских симпатий (PDF)</a><a href="/assets/tutu-architecture.webp">Архитектура проекта ↗</a></div>
+<figure class="figure"><a href="/assets/tutu-globe.webp"><img src="/assets/tutu-globe.webp" alt="Интерактивный 3D-глобус приложения «Открывай»" loading="lazy"></a><figcaption>Интерфейс поиска направлений и событий.</figcaption></figure>
+</article>
+<article class="project" id="avito">
+<h3>Avito Kitchen · Backend-платформа для заказа еды</h3>
+<p class="meta">2026 · Техническое задание для отбора на стажировку</p>
+<p>Платформа объединяет пользователей и рестораны через единый API. Пользователь выбирает ресторан, просматривает меню, оформляет заказ и следит за статусом. Локальные копии меню доступны даже при временной недоступности сервиса ресторана.</p>
+<p>Два независимых Go-приложения — Kitchen Service и Restaurant Service — разделяют каталог и пользовательские заказы с одной стороны, меню, остатки и обработку заказов с другой. Их взаимодействие описано общим OpenAPI-контрактом. Реализована слоистая архитектура, PostgreSQL и SQL-миграции.</p>
+<p class="stack"><strong>Стек:</strong> Go, REST API, PostgreSQL, GORM, OpenAPI, Docker Compose.</p>
+<div class="project-links"><a href="/assets/avito-processing.webp">Схема обработки заказа ↗</a></div>
+<figure class="figure"><a href="/assets/avito-order.webp"><img src="/assets/avito-order.webp" alt="Диаграмма взаимодействия сервисов при создании заказа" loading="lazy"></a><figcaption>Последовательность создания заказа в Kitchen Service и Restaurant Service.</figcaption></figure>
+</article>
+<article class="project" id="gpthub">
+<h3>GPTHub · Маршрутизация запросов между LLM</h3>
+<p class="meta">2026 · МТС True Tech Hack, команда Lirili Larila</p>
+<p>Корпоративная система на Open WebUI для обработки текстов, изображений, PDF и аудио несколькими моделями. Владислав разработал маршрутизацию запросов с учётом контекста диалога и передачу контекста между моделями, реализовал долговременную память чатов в SQL.</p>
+<p class="stack"><strong>Стек:</strong> Python, FastAPI, SQL, Open WebUI, Qwen.</p>
+<div class="project-links"><a href="/portf/MTS.pdf">Диплом финалиста (PDF)</a></div>
+</article>
+</section>
+<section id="publications" class="section">
+<h2>Научные публикации</h2>
+<ul class="citations"><li><strong>Часовских В. Н.</strong>, Коледина К. Ф., Коледин С. Н. Математическое моделирование внутренней диффузии при гидроизомеризации н-гексадекана в пористой грануле катализатора. <em>Компьютерные исследования и моделирование</em>, 2026. <span class="note">Submitted (рукопись направлена в редакцию).</span></li></ul>
+</section>
+<section id="awards" class="section">
+<h2>Награды</h2>
+<ul class="citations">
+<li>2026. ИИ-хакатон Туту, «Открывай». <a href="/portf/Tutu.pdf">Приз зрительских симпатий</a>.</li>
+<li>2026. Хакатон «Код рождения», «Школа 21», кейс PulseHR. <a href="/portf/School21.pdf">2-е место</a>.</li>
+<li>2026. МТС True Tech Hack, GPTHub. <a href="/portf/MTS.pdf">Диплом финалиста</a>.</li>
+<li>2025. Хакатон Т1, Москва, VibeCode Jam. <a href="/portf/T1.pdf">3-е место</a>.</li>
+</ul>
+</section>
+</main><footer>© 2027 Владислав Часовских</footer>
+</body>
+</html>
