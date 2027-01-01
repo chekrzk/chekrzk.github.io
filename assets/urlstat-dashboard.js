@@ -19,19 +19,31 @@
     return Number.isSafeInteger(n) && n >= 0 ? n : null;
   }
   const cache = new Map();
-  async function getCount(path,start,end) {
+  async function rawCount(path,start,end) {
     const u = HOST+encodeURIComponent(path)+'.json?'+new URLSearchParams({start,end});
     if (cache.has(u)) return cache.get(u);
     try {
       const controller = new AbortController();
       const timer = setTimeout(()=>controller.abort(), 9000);
-      let r; try { r=await fetch(u,{credentials:'omit',signal:controller.signal}); } finally { clearTimeout(timer); }
+      let r; try { r=await fetch(u,{credentials:'omit',cache:'no-store',signal:controller.signal}); } finally { clearTimeout(timer); }
       if (!r.ok) return {count:null,status:r.status};
       const count = parseCount(await r.json());
       const result={count,status:200};
       if(count!==null) cache.set(u,result);
       return result;
     } catch { return {count:null,status:0}; }
+  }
+  // GoatCounter parses YYYY-MM-DD as UTC midnight and compares hour <= end.
+  // A displayed inclusive day therefore needs the next midnight as the bound.
+  // For historical bins subtract the single midnight hour to avoid double counting.
+  function nextDay(date) { return iso(Date.parse(date+'T00:00:00Z')+DAY); }
+  async function getCount(path,start,end,now=Date.now()) {
+    const boundary=nextDay(end);
+    const total=await rawCount(path,start,boundary);
+    if(total.count===null || boundary>iso(now)) return total;
+    const edge=await rawCount(path,boundary,boundary);
+    if(edge.count===null || edge.count>total.count) return {count:null,status:edge.status};
+    return {count:total.count-edge.count,status:200};
   }
   // Limit parallel requests to the public provider.
   async function mapPool(items, fn, size=3, shouldContinue=()=>true) {
@@ -83,15 +95,15 @@
   }
   function sections(data){
     const groups=[['Главная',p=>p==='/'],['Портфолио',p=>p==='/portf/'],['Резюме',p=>p==='/ru/cv/'],['Короткие ссылки',p=>p.startsWith('/s/')&&p!=='/s/'],['Служебные',p=>p==='/s/'||p==='/urlstat/dashboard/']];
-    const b=$('stat-sections');b.replaceChildren();let shortCount=null;
+    const b=$('stat-sections');b.replaceChildren();let shortCount=null,shortPartial=false;
     for(const [name,match] of groups){const chosen=data.filter(p=>match(p.path)),
       counts=chosen.map(p=>p.count).filter(n=>n!==null);
       // A missing path is not a recorded zero. Section totals are labelled incomplete.
       const total=counts.length?counts.reduce((a,n)=>a+n,0):null;
       const tr=el('tr');tr.append(el('td',name),el('td',number(total)+(total!==null&&counts.length!==chosen.length?'*':'')));b.append(tr);
-      if(name==='Короткие ссылки') shortCount=counts.length===chosen.length?total:null;
+      if(name==='Короткие ссылки'){shortCount=total;shortPartial=counts.length!==chosen.length;}
     }
-    $('stat-short').textContent=number(shortCount);
+    $('stat-short').textContent=number(shortCount)+(shortCount!==null&&shortPartial?'*':'');
   }
   let generation=0;
   async function load(days){
@@ -117,10 +129,10 @@
     const bins=results.slice(0,r.bins.length);
     tableData=results.slice(r.bins.length).map(x=>({path:x.path,count:x.count}));
     renderChart(bins,r.step);renderPaths();sections(tableData);
-    $('stat-pages').textContent=String(tableData.filter(p=>p.count>0).length)+' / '+PATHS.length;
+    $('stat-pages').textContent=String(tableData.filter(p=>p.count>0).length)+' / '+PATHS.length+(tableData.some(p=>p.count===null)?'*':'');
     if(tableData.some(p=>p.count===null)||bins.some(b=>b.count===null))$('stat-notice').textContent+=' · * неполные данные; прочерк — нет данных.';
   }
-  if(typeof module!=='undefined'&&module.exports){module.exports={range,parseCount};return;}
+  if(typeof module!=='undefined'&&module.exports){module.exports={range,parseCount,nextDay,getCount};return;}
   document.querySelectorAll('[data-days]').forEach(b=>b.addEventListener('click',()=>load(Number(b.dataset.days))));
   $('stat-filter').addEventListener('input',renderPaths);
   $('stat-table-toggle').addEventListener('click',()=>{const t=$('stat-chart-table');t.hidden=!t.hidden;$('stat-table-toggle').setAttribute('aria-expanded',String(!t.hidden));$('stat-table-toggle').textContent=t.hidden?'Показать таблицу':'Скрыть таблицу';});
