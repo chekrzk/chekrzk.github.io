@@ -11,17 +11,24 @@
 <link rel="stylesheet" href="/assets/style.css">
 
 <script data-goatcounter="https://saturnita.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<script src="/assets/urlstat.js" defer></script>
+<link rel="stylesheet" href="/assets/urlstat-dashboard.css">
+<script src="/assets/urlstat-dashboard.js" defer></script>
+
 </head>
-<body><button type="button" class="theme" aria-label="Включить светлую тему" title="Включить светлую тему"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg><svg class="moon" hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 15.5A9 9 0 0 1 8.5 4 9 9 0 1 0 20 15.5z"/></svg></button>
-<main class="shell inner-main utility">
-<nav class="breadcrumb"><a href="/">← Главная</a></nav>
-<h1>urlstat</h1>
-<p class="lead">Статистика посещений и переходов по ссылкам.</p>
-<section class="section"><p class="note" id="stats-message" role="status">Загружаю статистику…</p>
-<p><a href="https://saturnita.goatcounter.com/">Открыть подробную статистику GoatCounter ↗</a></p>
-<div class="metric-row"><div><span class="note">Всего посещений</span><strong data-counter="TOTAL">—</strong></div></div>
-<h2>Страницы и короткие ссылки</h2><div class="table-wrap"><table class="utility-table"><thead><tr><th>Страница</th><th>Посещения</th></tr></thead><tbody><tr><th scope="row"><a href="/">Главная</a><span class="route-label">/</span></th><td data-counter="/">—</td></tr><tr><th scope="row"><a href="/portf/">Портфолио</a><span class="route-label">/portf/</span></th><td data-counter="/portf/">—</td></tr><tr><th scope="row"><a href="/s/">Короткие ссылки</a><span class="route-label">/s/</span></th><td data-counter="/s/">—</td></tr><tr><th scope="row"><a href="/ru/cv/">CV</a><span class="route-label">/ru/cv/</span></th><td data-counter="/ru/cv/">—</td></tr><tr><th scope="row"><a href="/s/cv/">cv</a><span class="route-label">/s/cv/</span></th><td data-counter="/s/cv/">—</td></tr><tr><th scope="row"><a href="/s/portfolio/">portfolio</a><span class="route-label">/s/portfolio/</span></th><td data-counter="/s/portfolio/">—</td></tr><tr><th scope="row"><a href="/s/github/">github</a><span class="route-label">/s/github/</span></th><td data-counter="/s/github/">—</td></tr><tr><th scope="row"><a href="/s/hydroiso/">hydroiso</a><span class="route-label">/s/hydroiso/</span></th><td data-counter="/s/hydroiso/">—</td></tr><tr><th scope="row"><a href="/s/home-manager/">home-manager</a><span class="route-label">/s/home-manager/</span></th><td data-counter="/s/home-manager/">—</td></tr><tr><th scope="row"><a href="/s/tutu/">tutu</a><span class="route-label">/s/tutu/</span></th><td data-counter="/s/tutu/">—</td></tr><tr><th scope="row"><a href="/s/mts/">mts</a><span class="route-label">/s/mts/</span></th><td data-counter="/s/mts/">—</td></tr><tr><th scope="row"><a href="/s/t1/">t1</a><span class="route-label">/s/t1/</span></th><td data-counter="/s/t1/">—</td></tr><tr><th scope="row"><a href="/s/school21/">school21</a><span class="route-label">/s/school21/</span></th><td data-counter="/s/school21/">—</td></tr></tbody></table></div><p class="note">Источник: GoatCounter. Публичный счётчик показывает агрегированные посещения, не отдельные PV/UV. Подробные отчёты доступны в кабинете. Данные могут обновляться с задержкой до четырёх часов.</p></section>
-</main><footer>Copyright © 2027 Владислав Часовских. All rights reserved. <span aria-hidden="true">·</span> <a href="/urlstat/dashboard/">urlstat</a> <span aria-hidden="true">·</span> <a href="/s/">redir</a> <span aria-hidden="true">·</span> <a href="/sitemap.xml">Sitemap</a></footer>
-</body>
-</html>
+<body class="stat-body"><button type="button" class="theme" aria-label="Включить светлую тему" title="Включить светлую тему"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg><svg class="moon" hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 15.5A9 9 0 0 1 8.5 4 9 9 0 1 0 20 15.5z"/></svg></button><header class="stat-header"><div><strong>urlstat</strong><span> / </span><a href="/">saturnita.ru</a></div><div class="stat-nav"><a href="https://saturnita.goatcounter.com/">GoatCounter ↗</a></div></header>
+<main class="stat-shell">
+<div class="stat-toolbar"><div class="stat-domain">saturnita.ru</div><div class="stat-periods" role="group" aria-label="Период"><button type="button" data-days="7">7 дней</button><button type="button" data-days="30" aria-pressed="true" class="selected">30 дней</button><button type="button" data-days="90">90 дней</button><button type="button" data-days="365">1 год</button></div><span class="stat-range" id="stat-range"></span></div>
+<p class="stat-notice" id="stat-notice" role="status">Загружаю статистику…</p>
+<div class="stat-kpis">
+ <article><span>Посещения</span><strong id="stat-total">—</strong><small>За выбранный период</small></article>
+ <article><span>Посещений в день</span><strong id="stat-avg">—</strong><small>Среднее за период</small></article>
+ <article><span>Короткие ссылки</span><strong id="stat-short">—</strong><small>Посещения /s/*</small></article>
+ <article><span>Активные страницы</span><strong id="stat-pages">—</strong><small>Из отслеживаемых адресов</small></article>
+</div>
+<section class="stat-panel stat-chart"><div class="stat-panel-header"><h2>Динамика посещений</h2><div class="stat-chart-controls"><span class="stat-legend"><i></i>Посещения</span><button type="button" id="stat-table-toggle" aria-expanded="false">Показать таблицу</button></div></div><div id="stat-chart" class="stat-chart-area"><p>Загрузка…</p></div><div id="stat-chart-table" class="stat-table-wrap" hidden></div></section>
+<div class="stat-columns">
+ <section class="stat-panel"><div class="stat-panel-header"><h2>Разделы</h2></div><div class="stat-table-wrap"><table class="stat-table"><thead><tr><th>Раздел</th><th>Посещения</th></tr></thead><tbody id="stat-sections"><tr><td>—</td><td>—</td></tr></tbody></table></div></section>
+ <section class="stat-panel"><div class="stat-panel-header"><h2>Страницы</h2><input id="stat-filter" type="search" placeholder="Поиск по URL" aria-label="Фильтр страниц"></div><div class="stat-table-wrap"><table class="stat-table"><thead><tr><th>URL</th><th></th><th>Посещения</th></tr></thead><tbody id="stat-paths"><tr><td>—</td><td></td><td>—</td></tr></tbody></table></div></section>
+</div>
+<p class="stat-note">Источник: GoatCounter, агрегированные посещения. PV и UV отдельно, источники трафика, браузеры и страны доступны в <a href="https://saturnita.goatcounter.com/">личном кабинете</a>. Данные публичных счётчиков могут отставать до 4 часов. Часовой пояс графика — UTC.</p>
+</main><footer>Copyright © 2027 Владислав Часовских. All rights reserved. <span aria-hidden="true">·</span> <a href="/urlstat/dashboard/">urlstat</a> <span aria-hidden="true">·</span> <a href="/s/">redir</a> <span aria-hidden="true">·</span> <a href="/sitemap.xml">Sitemap</a></footer></body></html>
